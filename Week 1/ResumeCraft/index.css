@@ -1,0 +1,363 @@
+
+/* =========================
+   GENERAL RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eaf4f1;
+    color: #222;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    min-height: 75px;
+    background: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    border-bottom: 1px solid #ddd;
+}
+
+.navbar h2 {
+    color: #176b5b;
+    font-size: 25px;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+#resetBtn {
+    background: #eeeeee;
+    color: #333;
+}
+
+#resetBtn:hover {
+    background: #dddddd;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    padding: 30px 40px;
+    align-items: start;
+}
+
+/* =========================
+   FORM SECTION
+========================= */
+
+.form-section {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+.form-section h2 {
+    font-size: 20px;
+    color: #176b5b;
+    margin-bottom: 22px;
+    margin-top: 25px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+
+.form-section h2:first-child {
+    margin-top: 0;
+}
+
+/* =========================
+   LABELS
+========================= */
+
+.form-section label {
+    display: block;
+    margin-bottom: 8px;
+    margin-top: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #444;
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+.form-section input,
+.form-section textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d6dedb;
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+    font-family: inherit;
+    background: #fafcfb;
+}
+
+.form-section input:focus,
+.form-section textarea:focus {
+    border-color: #176b5b;
+    box-shadow: 0 0 0 2px rgba(23, 107, 91, 0.1);
+}
+
+.form-section textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* =========================
+   REPEATABLE FORM ENTRIES
+========================= */
+
+.education-entry,
+.project-entry,
+.experience-entry,
+.internship-entry,
+.certification-entry,
+.achievement-entry {
+    border: 1px solid #dce5e1;
+    padding: 18px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    background: #fafcfb;
+}
+
+/* =========================
+   ADD BUTTONS
+========================= */
+
+#addEducationBtn,
+#addProjectBtn,
+#addExperienceBtn,
+#addInternshipBtn,
+#addCertificationBtn,
+#addAchievementBtn {
+    background: #e0f2ec;
+    color: #176b5b;
+    margin-top: 12px;
+    margin-bottom: 15px;
+}
+
+#addEducationBtn:hover,
+#addProjectBtn:hover,
+#addExperienceBtn:hover,
+#addInternshipBtn:hover,
+#addCertificationBtn:hover,
+#addAchievementBtn:hover {
+    background: #cce9df;
+}
+
+/* =========================
+   REMOVE BUTTONS
+========================= */
+
+.remove-btn {
+    background: #ffe5e5;
+    color: #c0392b;
+    margin-top: 15px;
+}
+
+.remove-btn:hover {
+    background: #ffd0d0;
+}
+
+/* =========================
+   PREVIEW SECTION
+========================= */
+
+.preview-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+.preview-section > h2 {
+    font-size: 20px;
+    color: #176b5b;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   RESUME PAPER
+========================= */
+
+.resume {
+    background: white;
+    width: 100%;
+    min-height: 900px;
+    padding: 40px;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================
+   PREVIEW CONTENT
+========================= */
+
+#previewContent {
+    width: 100%;
+    color: #222;
+    overflow-wrap: anywhere;
+}
+
+/* =========================
+   RESUME HEADER
+========================= */
+
+.resume-header {
+    text-align: center;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #222;
+    margin-bottom: 20px;
+}
+
+.resume-header h1 {
+    font-size: 26px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.resume-header p {
+    font-size: 11px;
+    margin: 5px 0;
+}
+
+.resume-header a {
+    color: #222;
+    text-decoration: none;
+}
+
+.resume-header a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   RESUME SECTIONS
+========================= */
+
+.resume-section {
+    margin-bottom: 20px;
+}
+
+.resume-section h3 {
+    font-size: 14px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+
+
+.resume-section h4 {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.resume-section p {
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 5px;
+}
+
+/* =========================
+   MULTIPLE RESUME ENTRIES
+========================= */
+
+.resume-item {
+    margin-bottom: 15px;
+}
+
+.resume-item:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1000px) {
+
+    .container {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .resume {
+        min-height: 700px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 12px 15px;
+        min-height: 70px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .navbar h2 {
+        font-size: 21px;
+    }
+
+    button {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .container {
+        padding: 15px;
+        gap: 20px;
+    }
+
+    .form-section,
+    .preview-section {
+        padding: 18px;
+    }
+
+    .resume {
+        padding: 20px;
+        min-height: 600px;
+    }
+
+    .resume-header h1 {
+        font-size: 21px;
+    }
+    
+}

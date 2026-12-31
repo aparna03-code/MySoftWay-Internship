@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ResumeCraft</title>
+
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+        <h2>ResumeCraft</h2>
+
+        <div class="nav-buttons">
+            <button type="button" id="resetBtn">Reset</button>
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- Resume Form -->
+        <section class="form-section">
+
+            <form id="resumeForm">
+
+                <!-- Personal Information -->
+                <h2>Personal Information</h2>
+
+                <label>Full Name</label>
+                <input type="text" id="fullName">
+
+                <label>Email</label>
+                <input type="email" id="email">
+
+                <label>Phone Number</label>
+                <input type="tel" id="phone">
+
+                <label>Location</label>
+                <input type="text" id="location">
+
+                <label>LinkedIn URL</label>
+                <input type="url" id="linkedin">
+
+                <label>Portfolio URL</label>
+                <input type="url" id="portfolio">
+
+                <label>Career Objective</label>
+                <textarea id="objective"></textarea>
+
+
+                <!-- Education -->
+                <h2>Education</h2>
+
+                <div id="educationContainer">
+
+                    <div class="education-entry">
+
+                        <label>College / University</label>
+                        <input type="text" class="college">
+
+                        <label>Degree</label>
+                        <input type="text" class="degree">
+
+                        <label>Graduation Year</label>
+                        <input type="text" class="graduation">
+
+                        <label>CGPA / Percentage</label>
+                        <input type="text" class="cgpa">
+
+                    </div>
+
+                </div>
+
+                <button type="button" id="addEducationBtn">
+                    + Add Education
+                </button>
+
+
+                <!-- Technical Skills -->
+                <h2>Technical Skills</h2>
+
+                <textarea id="skills"></textarea>
+
+
+                <!-- Work Experience -->
+                <h2>Work Experience</h2>
+
+                <div id="experienceContainer">
+
+                    <div class="experience-entry">
+
+                        <label>Job Title</label>
+                        <input type="text" class="jobTitle">
+
+                        <label>Company Name</label>
+                        <input type="text" class="companyName">
+
+                        <label>Duration</label>
+                        <input type="text" class="experienceDuration">
+
+                        <label>Description</label>
+                        <textarea class="experienceDescription"></textarea>
+
+                    </div>
+
+                </div>
+
+                <button type="button" id="addExperienceBtn">
+                    + Add Experience
+                </button>
+
+
+                <!-- Internships -->
+                <h2>Internships</h2>
+
+                <div id="internshipContainer">
+
+                    <div class="internship-entry">
+
+                        <label>Internship Role</label>
+                        <input type="text" class="internshipRole">
+
+                        <label>Company Name</label>
+                        <input type="text" class="internshipCompany">
+
+                        <label>Duration</label>
+                        <input type="text" class="internshipDuration">
+
+                        <label>Description</label>
+                        <textarea class="internshipDescription"></textarea>
+
+                    </div>
+
+                </div>
+
+                <button type="button" id="addInternshipBtn">
+                    + Add Internship
+                </button>
+
+
+                <!-- Projects -->
+                <h2>Projects</h2>
+
+                <div id="projectContainer">
+
+                    <div class="project-entry">
+
+                        <label>Project Name</label>
+                        <input type="text" class="projectName">
+
+                        <label>Technologies Used</label>
+                        <input type="text" class="projectTechnologies">
+
+                        <label>Project Description</label>
+                        <textarea class="projectDescription"></textarea>
+
+                    </div>
+
+                </div>
+
+                <button type="button" id="addProjectBtn">
+                    + Add Project
+                </button>
+
+                <!-- Certifications -->
+                <h2>Certifications</h2>
+
+                <div id="certificationContainer">
+
+                    <div class="certification-entry">
+
+                        <label>Certificate Name</label>
+                        <input type="text" class="certificateName">
+
+                        <label>Issuing Organization</label>
+                        <input type="text" class="certificateOrganization">
+
+                        <label>Year</label>
+                        <input type="text" class="certificateYear">
+                        
+                    
+
+                    </div>
+
+                </div>
+
+                <button type="button" id="addCertificationBtn">
+                    + Add Certification
+                </button>
+
+
+                <!-- Achievements -->
+                <h2>Achievements</h2>
+
+                <div id="achievementContainer">
+
+                    <div class="achievement-entry">
+
+                        <label>Achievement Title</label>
+                        <input type="text" class="achievementTitle">
+
+                        <label>Description</label>
+                        <textarea class="achievementDescription"></textarea>
+
+                    </div>
+
+                </div>
+
+                <button type="button" id="addAchievementBtn">
+                    + Add Achievement
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Resume Preview -->
+        <section class="preview-section">
+
+            <h2>Resume Preview</h2>
+
+            <div class="resume" id="resumePreview">
+
+                <div id="previewContent"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
