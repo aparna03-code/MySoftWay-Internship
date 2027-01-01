@@ -100,6 +100,7 @@ function showStep(step) {
         currentStep === totalSteps - 1 ? "Back to personal ↑" : "Next section →";
 }
 
+
 document.querySelectorAll(".step-tab").forEach((tab, i) =>
     tab.addEventListener("click", () => showStep(i)));
 $("prevStepBtn").addEventListener("click", () => showStep(currentStep - 1));
@@ -118,6 +119,7 @@ function setTemplate(template) {
     });
     resume.animate([{ opacity: 0 }, { opacity: 1 }], 350);
 }
+
 
 cards.forEach(card =>
     card.addEventListener("click", () => setTemplate(card.dataset.template)));
@@ -151,4 +153,4 @@ document.querySelectorAll(".design-section, .preview-section").forEach(el => {
 });
 
 showStep(0);
-updateResume();s
+updateResume();
