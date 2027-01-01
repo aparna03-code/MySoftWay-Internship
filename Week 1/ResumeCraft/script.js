@@ -1,248 +1,176 @@
 
-// ==========================================
-// GET HTML ELEMENTS
-// ==========================================
-
 const form = document.getElementById("resumeForm");
 const preview = document.getElementById("previewContent");
+const resumePreview = document.getElementById("resumePreview");
 
+let currentStep = 0;
+const totalSteps = 8;
 
-// ==========================================
-// ESCAPE HTML
-// ==========================================
+// =========================================
+// 1. ESCAPE HTML
+// =========================================
 
 function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, function(char) {
-        return {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        }[char];
-    });
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
 }
-
-
-// ==========================================
-// GET FIELD VALUE
-// ==========================================
 
 function getValue(element, selector) {
     const field = element.querySelector(selector);
     return field ? field.value.trim() : "";
 }
 
-
-// ==========================================
-// ADD NEW ENTRY
-// ==========================================
+// =========================================
+// 2. ADD REPEATABLE ENTRIES
+// =========================================
 
 function addEntry(containerId, className, fields, buttonText) {
-
     const container = document.getElementById(containerId);
 
     const entry = document.createElement("div");
-    entry.className = className;
+    entry.className = `${className} repeat-entry`;
 
-    let fieldsHTML = "";
+    const fieldsHTML = fields.map(field => `
+        <div class="field ${field.full ? "field-full" : ""}">
+            <label>${escapeHTML(field.label)}</label>
 
-    fields.forEach(function(field) {
-
-        fieldsHTML += `
-            <label>${field.label}</label>
             ${field.type === "textarea"
-                ? `<textarea class="${field.className}"></textarea>`
-                : `<input type="text" class="${field.className}">`
-            }
-        `;
-
-    });
+                ? `<textarea class="${field.className}" placeholder="${field.placeholder || ""}"></textarea>`
+                : `<input type="text" class="${field.className}" placeholder="${field.placeholder || ""}">`}
+        </div>
+    `).join("");
 
     entry.innerHTML = `
-        ${fieldsHTML}
+        <div class="form-grid">
+            ${fieldsHTML}
+        </div>
+
         <button type="button" class="remove-btn">
-            ${buttonText}
+            ${buttonText} ×
         </button>
     `;
 
     container.appendChild(entry);
-
     updateResume();
 }
 
+// =========================================
+// 3. ENTRY CONFIGURATIONS
+// =========================================
 
-// ==========================================
-// ADD EDUCATION
-// ==========================================
+const entryConfigs = [
 
-document.getElementById("addEducationBtn").addEventListener("click", function() {
+    ["addEducationBtn", "educationContainer", "education-entry", [
+        { label: "College / University", className: "college", placeholder: "Institution name" },
+        { label: "Degree", className: "degree", placeholder: "Degree" },
+        { label: "Graduation year", className: "graduation", placeholder: "2027" },
+        { label: "CGPA / Percentage", className: "cgpa", placeholder: "e.g. 8.2 CGPA" }
+    ], "Remove education"],
 
-    addEntry(
-        "educationContainer",
-        "education-entry",
-        [
-            { label: "College / University", className: "college" },
-            { label: "Degree", className: "degree" },
-            { label: "Graduation Year", className: "graduation" },
-            { label: "CGPA / Percentage", className: "cgpa" }
-        ],
-        "Remove Education"
-    );
+    ["addExperienceBtn", "experienceContainer", "experience-entry", [
+        { label: "Job title", className: "jobTitle", placeholder: "Job title" },
+        { label: "Company name", className: "companyName", placeholder: "Company" },
+        { label: "Duration", className: "experienceDuration", placeholder: "e.g. Jun 2025 – Aug 2025", full: true },
+        { label: "Description", className: "experienceDescription", type: "textarea", placeholder: "Responsibilities and achievements...", full: true }
+    ], "Remove experience"],
 
-});
+    ["addInternshipBtn", "internshipContainer", "internship-entry", [
+        { label: "Internship role", className: "internshipRole", placeholder: "Intern role" },
+        { label: "Company name", className: "internshipCompany", placeholder: "Company" },
+        { label: "Duration", className: "internshipDuration", placeholder: "e.g. 1 month", full: true },
+        { label: "Description", className: "internshipDescription", type: "textarea", placeholder: "What did you work on?", full: true }
+    ], "Remove internship"],
 
+    ["addProjectBtn", "projectContainer", "project-entry", [
+        { label: "Project name", className: "projectName", placeholder: "Project title", full: true },
+        { label: "Technologies used", className: "projectTechnologies", placeholder: "Java, React, MySQL...", full: true },
+        { label: "Project description", className: "projectDescription", type: "textarea", placeholder: "What does the project do?", full: true }
+    ], "Remove project"],
 
-// ==========================================
-// ADD WORK EXPERIENCE
-// ==========================================
+    ["addCertificationBtn", "certificationContainer", "certification-entry", [
+        { label: "Certificate name", className: "certificateName", placeholder: "Certification title" },
+        { label: "Issuing organization", className: "certificateOrganization", placeholder: "Organization" },
+        { label: "Year", className: "certificateYear", placeholder: "2026" }
+    ], "Remove certification"],
 
-document.getElementById("addExperienceBtn").addEventListener("click", function() {
+    ["addAchievementBtn", "achievementContainer", "achievement-entry", [
+        { label: "Achievement title", className: "achievementTitle", placeholder: "Achievement or award", full: true },
+        { label: "Description", className: "achievementDescription", type: "textarea", placeholder: "Add a little context...", full: true }
+    ], "Remove achievement"]
 
-    addEntry(
-        "experienceContainer",
-        "experience-entry",
-        [
-            { label: "Job Title", className: "jobTitle" },
-            { label: "Company Name", className: "companyName" },
-            { label: "Duration", className: "experienceDuration" },
-            { label: "Description", className: "experienceDescription", type: "textarea" }
-        ],
-        "Remove Experience"
-    );
+];
 
-});
+// =========================================
+// 4. ADD BUTTON EVENTS
+// =========================================
 
+entryConfigs.forEach(([buttonId, containerId, className, fields, buttonText]) => {
 
-// ==========================================
-// ADD INTERNSHIP
-// ==========================================
+    document.getElementById(buttonId).addEventListener("click", () => {
 
-document.getElementById("addInternshipBtn").addEventListener("click", function() {
+        addEntry(containerId, className, fields, buttonText);
 
-    addEntry(
-        "internshipContainer",
-        "internship-entry",
-        [
-            { label: "Internship Role", className: "internshipRole" },
-            { label: "Company Name", className: "internshipCompany" },
-            { label: "Duration", className: "internshipDuration" },
-            { label: "Description", className: "internshipDescription", type: "textarea" }
-        ],
-        "Remove Internship"
-    );
+    });
 
 });
 
+// =========================================
+// 5. REMOVE ENTRY
+// =========================================
 
-// ==========================================
-// ADD PROJECT
-// ==========================================
-
-document.getElementById("addProjectBtn").addEventListener("click", function() {
-
-    addEntry(
-        "projectContainer",
-        "project-entry",
-        [
-            { label: "Project Name", className: "projectName" },
-            { label: "Technologies Used", className: "projectTechnologies" },
-            { label: "Project Description", className: "projectDescription", type: "textarea" }
-        ],
-        "Remove Project"
-    );
-
-});
-
-
-// ==========================================
-// ADD CERTIFICATION
-// ==========================================
-
-document.getElementById("addCertificationBtn").addEventListener("click", function() {
-
-    addEntry(
-        "certificationContainer",
-        "certification-entry",
-        [
-            { label: "Certification Name", className: "certificateName" },
-            { label: "Issuing Organization", className: "certificateOrganization" },
-            { label: "Year", className: "certificateYear" }
-        ],
-        "Remove Certification"
-    );
-
-});
-
-
-// ==========================================
-// ADD ACHIEVEMENT
-// ==========================================
-
-document.getElementById("addAchievementBtn").addEventListener("click", function() {
-
-    addEntry(
-        "achievementContainer",
-        "achievement-entry",
-        [
-            { label: "Achievement Title", className: "achievementTitle" },
-            { label: "Description", className: "achievementDescription", type: "textarea" }
-        ],
-        "Remove Achievement"
-    );
-
-});
-
-
-// ==========================================
-// REMOVE ENTRY
-// ==========================================
-
-form.addEventListener("click", function(event) {
+form.addEventListener("click", event => {
 
     if (event.target.classList.contains("remove-btn")) {
 
-        event.target.closest(
+        const entry = event.target.closest(
             ".education-entry, .experience-entry, .internship-entry, .project-entry, .certification-entry, .achievement-entry"
-        ).remove();
+        );
 
-        updateResume();
+        if (entry) {
+            entry.remove();
+            updateResume();
+        }
+
     }
 
 });
 
-
-// ==========================================
-// CREATE RESUME SECTION
-// ==========================================
+// =========================================
+// 6. CREATE RESUME SECTIONS
+// =========================================
 
 function createSection(title, content) {
 
-    if (!content) {
-        return "";
-    }
+    if (!content) return "";
 
     return `
-        <div class="resume-section">
+        <section class="resume-section">
             <h3>${title}</h3>
             ${content}
-        </div>
+        </section>
     `;
+
 }
 
+function collectEntries(selector, renderer) {
 
-// ==========================================
-// UPDATE RESUME
-// ==========================================
+    return [...document.querySelectorAll(selector)]
+        .map(renderer)
+        .filter(Boolean)
+        .join("");
+
+}
+
+// =========================================
+// 7. UPDATE RESUME PREVIEW
+// =========================================
 
 function updateResume() {
-
-    let resumeHTML = "";
-
-
-// ==========================================
-// PERSONAL INFORMATION
-// ==========================================
 
     const fullName = document.getElementById("fullName").value.trim();
     const email = document.getElementById("email").value.trim();
@@ -250,311 +178,416 @@ function updateResume() {
     const location = document.getElementById("location").value.trim();
     const linkedin = document.getElementById("linkedin").value.trim();
     const portfolio = document.getElementById("portfolio").value.trim();
+    const objective = document.getElementById("objective").value.trim();
 
-    if (fullName || email || phone || location || linkedin || portfolio) {
+    const hasPersonal = [
+        fullName, email, phone, location, linkedin, portfolio
+    ].some(Boolean);
 
-        resumeHTML += `
-            <div class="resume-header">
+    let html = "";
+
+    // PERSONAL INFORMATION
+
+    if (hasPersonal) {
+
+        const contact = [email, phone, location]
+            .filter(Boolean)
+            .map(escapeHTML)
+            .join(" · ");
+
+        const links = [linkedin, portfolio]
+            .filter(Boolean)
+            .map(escapeHTML)
+            .join(" · ");
+
+        html += `
+            <header class="resume-header">
 
                 ${fullName ? `<h1>${escapeHTML(fullName)}</h1>` : ""}
 
-                <p>
-                    ${[email, phone, location]
-                        .filter(Boolean)
-                        .map(escapeHTML)
-                        .join(" | ")}
-                </p>
+                ${contact ? `<p>${contact}</p>` : ""}
 
-                <p>
-                    ${linkedin ? escapeHTML(linkedin) : ""}
-                    ${linkedin && portfolio ? " | " : ""}
-                    ${portfolio ? escapeHTML(portfolio) : ""}
-                </p>
+                ${links ? `<p>${links}</p>` : ""}
 
-            </div>
+            </header>
         `;
+
     }
 
+    // CAREER OBJECTIVE
 
-// ==========================================
-// CAREER OBJECTIVE
-// ==========================================
-
-    const objective = document.getElementById("objective").value.trim();
-
-    resumeHTML += createSection(
-        "CAREER OBJECTIVE",
+    html += createSection(
+        "Career Objective",
         objective
             ? `<p>${escapeHTML(objective).replace(/\n/g, "<br>")}</p>`
             : ""
     );
 
+    // EDUCATION
 
-// ==========================================
-// EDUCATION
-// ==========================================
-
-    let educationHTML = "";
-
-    document.querySelectorAll(".education-entry").forEach(function(entry) {
+    const education = collectEntries(".education-entry", entry => {
 
         const college = getValue(entry, ".college");
         const degree = getValue(entry, ".degree");
-        const graduation = getValue(entry, ".graduation");
+        const year = getValue(entry, ".graduation");
         const cgpa = getValue(entry, ".cgpa");
 
-        if (college || degree || graduation || cgpa) {
+        if (![college, degree, year, cgpa].some(Boolean)) return "";
 
-            educationHTML += `
-                <div class="resume-item">
+        return `
+            <div class="resume-item">
 
-                    ${degree ? `<h4>${escapeHTML(degree)}</h4>` : ""}
+                ${degree ? `<h4>${escapeHTML(degree)}</h4>` : ""}
 
-                    ${college ? `<p>${escapeHTML(college)}</p>` : ""}
+                ${college ? `<p>${escapeHTML(college)}</p>` : ""}
 
-                    ${graduation ? `<p>${escapeHTML(graduation)}</p>` : ""}
+                ${year ? `<p>${escapeHTML(year)}</p>` : ""}
 
-                    ${cgpa ? `<p>CGPA / Percentage: ${escapeHTML(cgpa)}</p>` : ""}
+                ${cgpa ? `<p>CGPA / Percentage: ${escapeHTML(cgpa)}</p>` : ""}
 
-                </div>
-            `;
-        }
+            </div>
+        `;
 
     });
 
-    resumeHTML += createSection("EDUCATION", educationHTML);
+    html += createSection("Education", education);
 
-
-// ==========================================
-// TECHNICAL SKILLS
-// ==========================================
+    // TECHNICAL SKILLS
 
     const skills = document.getElementById("skills").value.trim();
 
-    resumeHTML += createSection(
-        "TECHNICAL SKILLS",
+    html += createSection(
+        "Technical Skills",
         skills
             ? `<p>${escapeHTML(skills).replace(/\n/g, "<br>")}</p>`
             : ""
     );
 
+    // WORK EXPERIENCE
 
-// ==========================================
-// WORK EXPERIENCE
-// ==========================================
+    const experience = collectEntries(".experience-entry", entry => {
 
-    let experienceHTML = "";
-
-    document.querySelectorAll(".experience-entry").forEach(function(entry) {
-
-        const jobTitle = getValue(entry, ".jobTitle");
+        const title = getValue(entry, ".jobTitle");
         const company = getValue(entry, ".companyName");
         const duration = getValue(entry, ".experienceDuration");
         const description = getValue(entry, ".experienceDescription");
 
-        if (jobTitle || company || duration || description) {
+        if (![title, company, duration, description].some(Boolean)) return "";
 
-            experienceHTML += `
-                <div class="resume-item">
+        return `
+            <div class="resume-item">
 
-                    ${jobTitle ? `<h4>${escapeHTML(jobTitle)}</h4>` : ""}
+                ${title ? `<h4>${escapeHTML(title)}</h4>` : ""}
 
-                    ${company ? `<p>${escapeHTML(company)}</p>` : ""}
+                ${company ? `<p>${escapeHTML(company)}</p>` : ""}
 
-                    ${duration ? `<p>${escapeHTML(duration)}</p>` : ""}
+                ${duration ? `<p>${escapeHTML(duration)}</p>` : ""}
 
-                    ${description
-                        ? `<p>${escapeHTML(description).replace(/\n/g, "<br>")}</p>`
-                        : ""
-                    }
+                ${description
+                    ? `<p>${escapeHTML(description).replace(/\n/g, "<br>")}</p>`
+                    : ""}
 
-                </div>
-            `;
-        }
+            </div>
+        `;
 
     });
 
-    resumeHTML += createSection("WORK EXPERIENCE", experienceHTML);
+    html += createSection("Work Experience", experience);
 
+    // INTERNSHIPS
 
-// ==========================================
-// INTERNSHIPS
-// ==========================================
-
-    let internshipHTML = "";
-
-    document.querySelectorAll(".internship-entry").forEach(function(entry) {
+    const internships = collectEntries(".internship-entry", entry => {
 
         const role = getValue(entry, ".internshipRole");
         const company = getValue(entry, ".internshipCompany");
         const duration = getValue(entry, ".internshipDuration");
         const description = getValue(entry, ".internshipDescription");
 
-        if (role || company || duration || description) {
+        if (![role, company, duration, description].some(Boolean)) return "";
 
-            internshipHTML += `
-                <div class="resume-item">
+        return `
+            <div class="resume-item">
 
-                    ${role ? `<h4>${escapeHTML(role)}</h4>` : ""}
+                ${role ? `<h4>${escapeHTML(role)}</h4>` : ""}
 
-                    ${company ? `<p>${escapeHTML(company)}</p>` : ""}
+                ${company ? `<p>${escapeHTML(company)}</p>` : ""}
 
-                    ${duration ? `<p>${escapeHTML(duration)}</p>` : ""}
+                ${duration ? `<p>${escapeHTML(duration)}</p>` : ""}
 
-                    ${description
-                        ? `<p>${escapeHTML(description).replace(/\n/g, "<br>")}</p>`
-                        : ""
-                    }
+                ${description
+                    ? `<p>${escapeHTML(description).replace(/\n/g, "<br>")}</p>`
+                    : ""}
 
-                </div>
-            `;
-        }
+            </div>
+        `;
 
     });
 
-    resumeHTML += createSection("INTERNSHIPS", internshipHTML);
+    html += createSection("Internships", internships);
 
+    // PROJECTS
 
-// ==========================================
-// PROJECTS
-// ==========================================
+    const projects = collectEntries(".project-entry", entry => {
 
-    let projectsHTML = "";
-
-    document.querySelectorAll(".project-entry").forEach(function(entry) {
-
-        const projectName = getValue(entry, ".projectName");
-        const technologies = getValue(entry, ".projectTechnologies");
+        const name = getValue(entry, ".projectName");
+        const tech = getValue(entry, ".projectTechnologies");
         const description = getValue(entry, ".projectDescription");
 
-        if (projectName || technologies || description) {
+        if (![name, tech, description].some(Boolean)) return "";
 
-            projectsHTML += `
-                <div class="resume-item">
+        return `
+            <div class="resume-item">
 
-                    ${projectName ? `<h4>${escapeHTML(projectName)}</h4>` : ""}
+                ${name ? `<h4>${escapeHTML(name)}</h4>` : ""}
 
-                    ${technologies
-                        ? `<p><strong>Technologies:</strong> ${escapeHTML(technologies)}</p>`
-                        : ""
-                    }
+                ${tech
+                    ? `<p><strong>Technologies:</strong> ${escapeHTML(tech)}</p>`
+                    : ""}
 
-                    ${description
-                        ? `<p>${escapeHTML(description).replace(/\n/g, "<br>")}</p>`
-                        : ""
-                    }
+                ${description
+                    ? `<p>${escapeHTML(description).replace(/\n/g, "<br>")}</p>`
+                    : ""}
 
-                </div>
-            `;
-        }
+            </div>
+        `;
 
     });
 
-    resumeHTML += createSection("PROJECTS", projectsHTML);
+    html += createSection("Projects", projects);
 
+    // CERTIFICATIONS
 
-// ==========================================
-// CERTIFICATIONS
-// ==========================================
-
-    let certificationHTML = "";
-
-    document.querySelectorAll(".certification-entry").forEach(function(entry) {
+    const certifications = collectEntries(".certification-entry", entry => {
 
         const name = getValue(entry, ".certificateName");
-        const organization = getValue(entry, ".certificateOrganization");
+        const org = getValue(entry, ".certificateOrganization");
         const year = getValue(entry, ".certificateYear");
 
-        if (name || organization || year) {
+        if (![name, org, year].some(Boolean)) return "";
 
-            certificationHTML += `
-                <div class="resume-item">
+        return `
+            <div class="resume-item">
 
-                    ${name ? `<h4>${escapeHTML(name)}</h4>` : ""}
+                ${name ? `<h4>${escapeHTML(name)}</h4>` : ""}
 
-                    ${organization ? `<p>${escapeHTML(organization)}</p>` : ""}
+                ${org ? `<p>${escapeHTML(org)}</p>` : ""}
 
-                    ${year ? `<p>${escapeHTML(year)}</p>` : ""}
+                ${year ? `<p>${escapeHTML(year)}</p>` : ""}
 
-                </div>
-            `;
-        }
+            </div>
+        `;
 
     });
 
-    resumeHTML += createSection("CERTIFICATIONS", certificationHTML);
+    html += createSection("Certifications", certifications);
 
+    // ACHIEVEMENTS
 
-// ==========================================
-// ACHIEVEMENTS
-// ==========================================
-
-    let achievementHTML = "";
-
-    document.querySelectorAll(".achievement-entry").forEach(function(entry) {
+    const achievements = collectEntries(".achievement-entry", entry => {
 
         const title = getValue(entry, ".achievementTitle");
         const description = getValue(entry, ".achievementDescription");
 
-        if (title || description) {
+        if (![title, description].some(Boolean)) return "";
 
-            achievementHTML += `
-                <div class="resume-item">
+        return `
+            <div class="resume-item">
 
-                    ${title ? `<h4>${escapeHTML(title)}</h4>` : ""}
+                ${title ? `<h4>${escapeHTML(title)}</h4>` : ""}
 
-                    ${description
-                        ? `<p>${escapeHTML(description).replace(/\n/g, "<br>")}</p>`
-                        : ""
-                    }
+                ${description
+                    ? `<p>${escapeHTML(description).replace(/\n/g, "<br>")}</p>`
+                    : ""}
 
-                </div>
-            `;
-        }
+            </div>
+        `;
 
     });
 
-    resumeHTML += createSection("ACHIEVEMENTS", achievementHTML);
+    html += createSection("Achievements", achievements);
 
+    // DISPLAY PREVIEW
 
-// ==========================================
-// DISPLAY RESUME
-// ==========================================
+    preview.innerHTML = html || `
+        <div class="empty-preview">
 
-    preview.innerHTML = resumeHTML;
+            <span>✦</span>
+
+            <h3>Your resume will appear here</h3>
+
+            <p>Start filling in your details to see the preview.</p>
+
+        </div>
+    `;
 
 }
 
-
-// ==========================================
-// LIVE PREVIEW
-// ==========================================
+// =========================================
+// 8. LIVE PREVIEW
+// =========================================
 
 form.addEventListener("input", updateResume);
 
+// =========================================
+// 9. SECTION NAVIGATION
+// =========================================
 
-// ==========================================
-// RESET FORM
-// ==========================================
+function showStep(step) {
 
-document.getElementById("resetBtn").addEventListener("click", function() {
+    currentStep = Math.max(0, Math.min(totalSteps - 1, step));
+
+    // Show active form section
+
+    document.querySelectorAll(".form-step").forEach(panel => {
+
+        panel.classList.toggle(
+            "active",
+            Number(panel.dataset.panel) === currentStep
+        );
+
+    });
+
+    // Update navigation tabs
+
+    document.querySelectorAll(".step-tab").forEach(tab => {
+
+        const active = Number(tab.dataset.step) === currentStep;
+
+        tab.classList.toggle("active", active);
+
+        tab.setAttribute("aria-current", active ? "step" : "false");
+
+    });
+
+    // Update step number
+
+    document.getElementById("stepNumber").textContent =
+        String(currentStep + 1).padStart(2, "0");
+
+    // Update progress bar
+
+    document.getElementById("progressBar").style.width =
+        `${((currentStep + 1) / totalSteps) * 100}%`;
+
+    // Previous button
+
+    document.getElementById("prevStepBtn").disabled =
+        currentStep === 0;
+
+    // Next button
+
+    const next = document.getElementById("nextStepBtn");
+
+    next.textContent =
+        currentStep === totalSteps - 1
+            ? "Back to personal ↑"
+            : "Next section →";
+
+    // Scroll active tab into view
+
+    const activeTab = document.querySelector(
+        `.step-tab[data-step="${currentStep}"]`
+    );
+
+    if (activeTab) {
+
+        activeTab.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest",
+            inline: "center"
+        });
+
+    }
+
+}
+
+// =========================================
+// 10. NAVIGATION BUTTON EVENTS
+// =========================================
+
+document.querySelectorAll(".step-tab").forEach(tab => {
+
+    tab.addEventListener("click", () => {
+
+        showStep(Number(tab.dataset.step));
+
+    });
+
+});
+
+document.getElementById("prevStepBtn").addEventListener("click", () => {
+
+    showStep(currentStep - 1);
+
+});
+
+document.getElementById("nextStepBtn").addEventListener("click", () => {
+
+    showStep(
+        currentStep === totalSteps - 1
+            ? 0
+            : currentStep + 1
+    );
+
+});
+
+// =========================================
+// 11. RESUME TEMPLATE SWITCHING
+// =========================================
+
+document.querySelectorAll(".template-card").forEach(card => {
+
+    card.addEventListener("click", () => {
+
+        const template = card.dataset.template;
+
+        resumePreview.classList.toggle(
+            "template-modern",
+            template === "modern"
+        );
+
+        resumePreview.classList.toggle(
+            "template-classic",
+            template === "classic"
+        );
+
+        document.querySelectorAll(".template-card").forEach(item => {
+
+            const selected = item === card;
+
+            item.classList.toggle("selected", selected);
+
+            item.setAttribute("aria-pressed", String(selected));
+
+        });
+
+    });
+
+});
+
+// =========================================
+// 12. RESET FORM
+// =========================================
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+
+    if (!confirm("Clear all the information you've entered?")) return;
 
     form.reset();
 
-    const entrySelectors = [
+    // Keep only the first entry in each section
+
+    [
         ".education-entry",
         ".experience-entry",
         ".internship-entry",
         ".project-entry",
         ".certification-entry",
         ".achievement-entry"
-    ];
 
-    entrySelectors.forEach(function(selector) {
+    ].forEach(selector => {
 
-        const entries = document.querySelectorAll(selector);
-
-        entries.forEach(function(entry, index) {
+        document.querySelectorAll(selector).forEach((entry, index) => {
 
             if (index > 0) {
                 entry.remove();
@@ -564,13 +597,34 @@ document.getElementById("resetBtn").addEventListener("click", function() {
 
     });
 
+    // Reset template to Classic
+
+    document.querySelectorAll(".template-card").forEach(card => {
+
+        const selected = card.dataset.template === "classic";
+
+        card.classList.toggle("selected", selected);
+
+        card.setAttribute("aria-pressed", String(selected));
+
+    });
+
+    resumePreview.classList.remove("template-modern");
+
+    resumePreview.classList.add("template-classic");
+
+    // Return to first section
+
+    showStep(0);
+
     updateResume();
 
 });
 
+// =========================================
+// 14. INITIALIZE WEBSITE
+// =========================================
 
-// ==========================================
-// INITIAL PREVIEW
-// ==========================================
+showStep(0);
 
 updateResume();

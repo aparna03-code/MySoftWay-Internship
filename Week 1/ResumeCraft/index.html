@@ -1,248 +1,595 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>ResumeCraft</title>
-
+    <meta name="theme-color" content="#f7f3ff">
+    <title>ResumeCraft | Build your next opportunity</title>
     <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="theme.css">
 </head>
-
 <body>
 
-    <!-- Navbar -->
     <header class="navbar">
-
-        <h2>ResumeCraft</h2>
+        <a class="brand" href="#" aria-label="ResumeCraft home">
+            <span class="brand-mark">R</span>
+            <span>Resume<span class="brand-accent">Craft</span></span>
+        </a>
 
         <div class="nav-buttons">
-            <button type="button" id="resetBtn">Reset</button>
+            <button type="button" class="btn btn-ghost" id="resetBtn">
+                ↺ Reset
+            </button>
         </div>
-
     </header>
 
+    <main class="page-shell">
 
-    <main class="container">
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div>
+                <p class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    YOUR CAREER, BEAUTIFULLY PRESENTED
+                </p>
 
-        <!-- Resume Form -->
-        <section class="form-section">
+                <h1>Build a resume that <span>opens doors.</span></h1>
+
+                <p class="hero-copy">
+                    Add your details, choose a design, and watch your resume come together.
+                </p>
+            </div>
+
+            <div class="hero-art" aria-hidden="true">
+                <span class="art-orb orb-one"></span>
+                <span class="art-orb orb-two"></span>
+                <span class="art-star">✦</span>
+
+                <div class="art-paper">
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <b></b>
+                    <b></b>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESUME BUILDER -->
+        <section class="builder-card">
+
+            <div class="step-heading">
+                <div>
+                    <p class="eyebrow">LET'S GET STARTED</p>
+                    <h2>Your information</h2>
+                </div>
+
+                <p class="step-count">
+                    <strong id="stepNumber">01</strong>
+                    <span> / 08</span>
+                </p>
+            </div>
+
+            <!-- SECTION NAVIGATION -->
+            <nav class="step-nav" aria-label="Resume sections">
+
+                <button type="button" class="step-tab active" data-step="0">
+                    <span>01</span> Personal
+                </button>
+
+                <button type="button" class="step-tab" data-step="1">
+                    <span>02</span> Education
+                </button>
+
+                <button type="button" class="step-tab" data-step="2">
+                    <span>03</span> Skills
+                </button>
+
+                <button type="button" class="step-tab" data-step="3">
+                    <span>04</span> Experience
+                </button>
+
+                <button type="button" class="step-tab" data-step="4">
+                    <span>05</span> Internships
+                </button>
+
+                <button type="button" class="step-tab" data-step="5">
+                    <span>06</span> Projects
+                </button>
+
+                <button type="button" class="step-tab" data-step="6">
+                    <span>07</span> Certificates
+                </button>
+
+                <button type="button" class="step-tab" data-step="7">
+                    <span>08</span> Achievements
+                </button>
+
+            </nav>
+
+            <div class="progress-track">
+                <span id="progressBar"></span>
+            </div>
 
             <form id="resumeForm">
 
-                <!-- Personal Information -->
-                <h2>Personal Information</h2>
+                <!-- 1. PERSONAL INFORMATION -->
+                <section class="form-step active" data-panel="0">
 
-                <label>Full Name</label>
-                <input type="text" id="fullName">
+                    <div class="section-intro">
+                        <span class="section-icon lilac">✳</span>
 
-                <label>Email</label>
-                <input type="email" id="email">
+                        <div>
+                            <h3>Personal information</h3>
+                            <p>How can employers get in touch with you?</p>
+                        </div>
+                    </div>
 
-                <label>Phone Number</label>
-                <input type="tel" id="phone">
+                    <div class="form-grid">
 
-                <label>Location</label>
-                <input type="text" id="location">
+                        <div class="field">
+                            <label for="fullName">Full name</label>
+                            <input type="text" id="fullName" placeholder="e.g. Aparna Bhore">
+                        </div>
 
-                <label>LinkedIn URL</label>
-                <input type="url" id="linkedin">
+                        <div class="field">
+                            <label for="email">Email address</label>
+                            <input type="email" id="email" placeholder="you@example.com">
+                        </div>
 
-                <label>Portfolio URL</label>
-                <input type="url" id="portfolio">
+                        <div class="field">
+                            <label for="phone">Phone number</label>
+                            <input type="tel" id="phone" placeholder="+91 98765 43210">
+                        </div>
 
-                <label>Career Objective</label>
-                <textarea id="objective"></textarea>
+                        <div class="field">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" placeholder="City, State">
+                        </div>
 
+                        <div class="field">
+                            <label for="linkedin">LinkedIn URL</label>
+                            <input type="url" id="linkedin" placeholder="https://linkedin.com/in/">
+                        </div>
 
-                <!-- Education -->
-                <h2>Education</h2>
+                        <div class="field">
+                            <label for="portfolio">Portfolio URL</label>
+                            <input type="url" id="portfolio" placeholder="https://yourportfolio.com">
+                        </div>
 
-                <div id="educationContainer">
+                        <div class="field field-full">
+                            <label for="objective">Career objective</label>
+                            <textarea id="objective" placeholder="Write a short introduction about your goals and strengths..."></textarea>
+                        </div>
 
-                    <div class="education-entry">
+                    </div>
+                </section>
 
-                        <label>College / University</label>
-                        <input type="text" class="college">
+                <!-- 2. EDUCATION -->
+                <section class="form-step" data-panel="1">
 
-                        <label>Degree</label>
-                        <input type="text" class="degree">
+                    <div class="section-intro">
+                        <span class="section-icon peach">▤</span>
 
-                        <label>Graduation Year</label>
-                        <input type="text" class="graduation">
+                        <div>
+                            <h3>Education</h3>
+                            <p>Add your academic background, starting with the most recent.</p>
+                        </div>
+                    </div>
 
-                        <label>CGPA / Percentage</label>
-                        <input type="text" class="cgpa">
+                    <div id="educationContainer">
+
+                        <div class="education-entry repeat-entry">
+
+                            <div class="form-grid">
+
+                                <div class="field">
+                                    <label>College / University</label>
+                                    <input type="text" class="college" placeholder="Institution name">
+                                </div>
+
+                                <div class="field">
+                                    <label>Degree</label>
+                                    <input type="text" class="degree" placeholder="e.g. B.Tech in Computer Science">
+                                </div>
+
+                                <div class="field">
+                                    <label>Graduation year</label>
+                                    <input type="text" class="graduation" placeholder="2027">
+                                </div>
+
+                                <div class="field">
+                                    <label>CGPA / Percentage</label>
+                                    <input type="text" class="cgpa" placeholder="e.g. 8.2 CGPA">
+                                </div>
+
+                            </div>
+                        </div>
 
                     </div>
 
-                </div>
+                    <button type="button" class="btn btn-add" id="addEducationBtn">
+                        ＋ Add education
+                    </button>
 
-                <button type="button" id="addEducationBtn">
-                    + Add Education
-                </button>
+                </section>
 
+                <!-- 3. TECHNICAL SKILLS -->
+                <section class="form-step" data-panel="2">
 
-                <!-- Technical Skills -->
-                <h2>Technical Skills</h2>
+                    <div class="section-intro">
+                        <span class="section-icon mint">⌘</span>
 
-                <textarea id="skills"></textarea>
+                        <div>
+                            <h3>Technical skills</h3>
+                            <p>Highlight the tools, languages, and technologies you work with.</p>
+                        </div>
+                    </div>
 
+                    <div class="field">
 
-                <!-- Work Experience -->
-                <h2>Work Experience</h2>
+                        <label for="skills">Your skills</label>
 
-                <div id="experienceContainer">
+                        <textarea
+                            id="skills"
+                            class="large-textarea"
+                            placeholder="Java, Python, JavaScript, React, SQL, Git..."
+                        ></textarea>
 
-                    <div class="experience-entry">
-
-                        <label>Job Title</label>
-                        <input type="text" class="jobTitle">
-
-                        <label>Company Name</label>
-                        <input type="text" class="companyName">
-
-                        <label>Duration</label>
-                        <input type="text" class="experienceDuration">
-
-                        <label>Description</label>
-                        <textarea class="experienceDescription"></textarea>
+                        <small>Tip: Separate skills with commas or use a new line.</small>
 
                     </div>
 
-                </div>
+                </section>
 
-                <button type="button" id="addExperienceBtn">
-                    + Add Experience
-                </button>
+                <!-- 4. WORK EXPERIENCE -->
+                <section class="form-step" data-panel="3">
 
+                    <div class="section-intro">
+                        <span class="section-icon blue">▣</span>
 
-                <!-- Internships -->
-                <h2>Internships</h2>
+                        <div>
+                            <h3>Work experience</h3>
+                            <p>Show the impact you've made in previous roles.</p>
+                        </div>
+                    </div>
 
-                <div id="internshipContainer">
+                    <div id="experienceContainer">
 
-                    <div class="internship-entry">
+                        <div class="experience-entry repeat-entry">
 
-                        <label>Internship Role</label>
-                        <input type="text" class="internshipRole">
+                            <div class="form-grid">
 
-                        <label>Company Name</label>
-                        <input type="text" class="internshipCompany">
+                                <div class="field">
+                                    <label>Job title</label>
+                                    <input type="text" class="jobTitle" placeholder="Job title">
+                                </div>
 
-                        <label>Duration</label>
-                        <input type="text" class="internshipDuration">
+                                <div class="field">
+                                    <label>Company name</label>
+                                    <input type="text" class="companyName" placeholder="Company">
+                                </div>
 
-                        <label>Description</label>
-                        <textarea class="internshipDescription"></textarea>
+                                <div class="field field-full">
+                                    <label>Duration</label>
+                                    <input type="text" class="experienceDuration" placeholder="e.g. Jun 2025 – Aug 2025">
+                                </div>
+
+                                <div class="field field-full">
+                                    <label>Description</label>
+                                    <textarea class="experienceDescription" placeholder="Describe your responsibilities and achievements..."></textarea>
+                                </div>
+
+                            </div>
+                        </div>
 
                     </div>
 
-                </div>
+                    <button type="button" class="btn btn-add" id="addExperienceBtn">
+                        ＋ Add experience
+                    </button>
 
-                <button type="button" id="addInternshipBtn">
-                    + Add Internship
-                </button>
+                </section>
 
+                <!-- 5. INTERNSHIPS -->
+                <section class="form-step" data-panel="4">
 
-                <!-- Projects -->
-                <h2>Projects</h2>
+                    <div class="section-intro">
+                        <span class="section-icon pink">✧</span>
 
-                <div id="projectContainer">
+                        <div>
+                            <h3>Internships</h3>
+                            <p>Add internships, training placements, or practical industry experience.</p>
+                        </div>
+                    </div>
 
-                    <div class="project-entry">
+                    <div id="internshipContainer">
 
-                        <label>Project Name</label>
-                        <input type="text" class="projectName">
+                        <div class="internship-entry repeat-entry">
 
-                        <label>Technologies Used</label>
-                        <input type="text" class="projectTechnologies">
+                            <div class="form-grid">
 
-                        <label>Project Description</label>
-                        <textarea class="projectDescription"></textarea>
+                                <div class="field">
+                                    <label>Internship role</label>
+                                    <input type="text" class="internshipRole" placeholder="Intern role">
+                                </div>
+
+                                <div class="field">
+                                    <label>Company name</label>
+                                    <input type="text" class="internshipCompany" placeholder="Company">
+                                </div>
+
+                                <div class="field field-full">
+                                    <label>Duration</label>
+                                    <input type="text" class="internshipDuration" placeholder="e.g. 1 month">
+                                </div>
+
+                                <div class="field field-full">
+                                    <label>Description</label>
+                                    <textarea class="internshipDescription" placeholder="What did you work on or learn?"></textarea>
+                                </div>
+
+                            </div>
+                        </div>
 
                     </div>
 
-                </div>
+                    <button type="button" class="btn btn-add" id="addInternshipBtn">
+                        ＋ Add internship
+                    </button>
 
-                <button type="button" id="addProjectBtn">
-                    + Add Project
-                </button>
+                </section>
 
-                <!-- Certifications -->
-                <h2>Certifications</h2>
+                <!-- 6. PROJECTS -->
+                <section class="form-step" data-panel="5">
 
-                <div id="certificationContainer">
+                    <div class="section-intro">
+                        <span class="section-icon lilac">⌘</span>
 
-                    <div class="certification-entry">
+                        <div>
+                            <h3>Projects</h3>
+                            <p>Feature projects that demonstrate your skills and problem-solving.</p>
+                        </div>
+                    </div>
 
-                        <label>Certificate Name</label>
-                        <input type="text" class="certificateName">
+                    <div id="projectContainer">
 
-                        <label>Issuing Organization</label>
-                        <input type="text" class="certificateOrganization">
+                        <div class="project-entry repeat-entry">
 
-                        <label>Year</label>
-                        <input type="text" class="certificateYear">
-                        
-                    
+                            <div class="form-grid">
+
+                                <div class="field field-full">
+                                    <label>Project name</label>
+                                    <input type="text" class="projectName" placeholder="Project title">
+                                </div>
+
+                                <div class="field field-full">
+                                    <label>Technologies used</label>
+                                    <input type="text" class="projectTechnologies" placeholder="Java, React, MySQL...">
+                                </div>
+
+                                <div class="field field-full">
+                                    <label>Project description</label>
+                                    <textarea class="projectDescription" placeholder="Explain what the project does and what you contributed..."></textarea>
+                                </div>
+
+                            </div>
+                        </div>
 
                     </div>
 
-                </div>
+                    <button type="button" class="btn btn-add" id="addProjectBtn">
+                        ＋ Add project
+                    </button>
 
-                <button type="button" id="addCertificationBtn">
-                    + Add Certification
-                </button>
+                </section>
 
+                <!-- 7. CERTIFICATIONS -->
+                <section class="form-step" data-panel="6">
 
-                <!-- Achievements -->
-                <h2>Achievements</h2>
+                    <div class="section-intro">
+                        <span class="section-icon peach">♧</span>
 
-                <div id="achievementContainer">
+                        <div>
+                            <h3>Certifications</h3>
+                            <p>Include relevant courses and certifications you've completed.</p>
+                        </div>
+                    </div>
 
-                    <div class="achievement-entry">
+                    <div id="certificationContainer">
 
-                        <label>Achievement Title</label>
-                        <input type="text" class="achievementTitle">
+                        <div class="certification-entry repeat-entry">
 
-                        <label>Description</label>
-                        <textarea class="achievementDescription"></textarea>
+                            <div class="form-grid">
+
+                                <div class="field">
+                                    <label>Certificate name</label>
+                                    <input type="text" class="certificateName" placeholder="Certification title">
+                                </div>
+
+                                <div class="field">
+                                    <label>Issuing organization</label>
+                                    <input type="text" class="certificateOrganization" placeholder="Organization">
+                                </div>
+
+                                <div class="field">
+                                    <label>Year</label>
+                                    <input type="text" class="certificateYear" placeholder="2026">
+                                </div>
+
+                            </div>
+                        </div>
 
                     </div>
 
-                </div>
+                    <button type="button" class="btn btn-add" id="addCertificationBtn">
+                        ＋ Add certification
+                    </button>
 
-                <button type="button" id="addAchievementBtn">
-                    + Add Achievement
-                </button>
+                </section>
+
+                <!-- 8. ACHIEVEMENTS -->
+                <section class="form-step" data-panel="7">
+
+                    <div class="section-intro">
+                        <span class="section-icon mint">★</span>
+
+                        <div>
+                            <h3>Achievements</h3>
+                            <p>Share awards, milestones, leadership, and notable accomplishments.</p>
+                        </div>
+                    </div>
+
+                    <div id="achievementContainer">
+
+                        <div class="achievement-entry repeat-entry">
+
+                            <div class="form-grid">
+
+                                <div class="field field-full">
+                                    <label>Achievement title</label>
+                                    <input type="text" class="achievementTitle" placeholder="Achievement or award">
+                                </div>
+
+                                <div class="field field-full">
+                                    <label>Description</label>
+                                    <textarea class="achievementDescription" placeholder="Add a little context..."></textarea>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button type="button" class="btn btn-add" id="addAchievementBtn">
+                        ＋ Add achievement
+                    </button>
+
+                </section>
+
+                <!-- PREVIOUS / NEXT BUTTONS -->
+                <div class="form-footer">
+
+                    <button type="button" class="btn btn-ghost" id="prevStepBtn" disabled>
+                        ← Previous
+                    </button>
+
+                    <button type="button" class="btn btn-primary" id="nextStepBtn">
+                        Next section →
+                    </button>
+
+                </div>
 
             </form>
 
         </section>
 
+        <!-- RESUME TEMPLATE SELECTION -->
+        <section class="design-section">
 
-        <!-- Resume Preview -->
-        <section class="preview-section">
+            <div class="section-title-row">
 
-            <h2>Resume Preview</h2>
+                <div>
+                    <p class="eyebrow">MAKE IT YOURS</p>
+                    <h2>Choose your resume style</h2>
+                    <p class="muted">Switch designs anytime. Your information stays the same.</p>
+                </div>
 
-            <div class="resume" id="resumePreview">
+            </div>
 
-                <div id="previewContent"></div>
+            <div class="template-grid">
+
+                <button type="button" class="template-card selected" data-template="classic" aria-pressed="true">
+
+                    <span class="template-check">✓</span>
+
+                    <span class="template-thumb classic-thumb">
+                        <span class="thumb-name"></span>
+                        <span class="thumb-line short"></span>
+                        <span class="thumb-heading"></span>
+                        <span class="thumb-line"></span>
+                        <span class="thumb-line"></span>
+                        <span class="thumb-heading"></span>
+                        <span class="thumb-line"></span>
+                        <span class="thumb-line short"></span>
+                    </span>
+
+                    <span class="template-info">
+                        <strong>Classic</strong>
+                        <small>Clean · ATS-friendly</small>
+                    </span>
+
+                </button>
+
+                <button type="button" class="template-card" data-template="modern" aria-pressed="false">
+
+                    <span class="template-check">✓</span>
+
+                    <span class="template-thumb modern-thumb">
+                        <span class="thumb-name"></span>
+                        <span class="thumb-line short"></span>
+                        <span class="thumb-heading"></span>
+                        <span class="thumb-line"></span>
+                        <span class="thumb-line"></span>
+                        <span class="thumb-heading"></span>
+                        <span class="thumb-line"></span>
+                        <span class="thumb-line short"></span>
+                    </span>
+
+                    <span class="template-info">
+                        <strong>Modern</strong>
+                        <small>Fresh · Contemporary</small>
+                    </span>
+
+                </button>
 
             </div>
 
         </section>
 
+        <!-- LIVE RESUME PREVIEW -->
+        <section class="preview-section">
+
+            <div class="preview-heading">
+
+                <div>
+                    <p class="eyebrow">LIVE PREVIEW</p>
+                    <h2>Your resume</h2>
+                </div>
+
+                <span class="live-pill">
+                    <i></i> Updating live
+                </span>
+
+            </div>
+
+            <div class="resume-wrap">
+
+                <div class="resume template-classic" id="resumePreview">
+
+                    <div id="previewContent">
+
+                        <div class="empty-preview">
+                            <h3>Your resume will appear here</h3>
+                            <p>Start filling in your details to see the preview.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="footer-note">
+            Made for your next big opportunity 
+        </footer>
+
     </main>
 
-
-    <!-- JavaScript -->
     <script src="script.js"></script>
-
+    <script src="enhance.js"></script>
 </body>
-
 </html>
